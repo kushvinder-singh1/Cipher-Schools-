@@ -1,0 +1,28 @@
+@import './index.scss';
+
+.error-boundary {
+  @include card;
+  text-align: center;
+  padding: 60px 20px;
+  max-width: 600px;
+  margin: 40px auto;
+
+  h2 {
+    color: $danger-color;
+    margin-bottom: 16px;
+    font-size: 24px;
+  }
+
+  p {
+    color: $text-secondary;
+    margin-bottom: 24px;
+    font-size: 16px;
+  }
+
+  button {
+    @include button-base;
+    background: $primary-color;
+    color: white;
+  }
+}
+

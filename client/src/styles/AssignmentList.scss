@@ -1,0 +1,295 @@
+@import './index.scss';
+
+.assignment-list {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    @include tablet {
+      margin-bottom: 30px;
+    }
+  }
+
+  &__title {
+    font-size: 24px;
+    color: $text-primary;
+    margin: 0;
+
+    @include tablet {
+      font-size: 28px;
+    }
+  }
+
+  &__user-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__username {
+    font-size: 14px;
+    color: $text-secondary;
+    font-weight: 600;
+
+    @include tablet {
+      font-size: 16px;
+    }
+  }
+
+  &__logout-btn {
+    @include button-base;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    padding: 8px 16px;
+    font-size: 13px;
+    min-height: 36px;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    }
+  }
+
+  &__success-message {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+    box-shadow: $shadow-lg;
+    animation: slideDownBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    font-size: 16px;
+    letter-spacing: 0.3px;
+
+    @keyframes slideDownBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.8);
+      }
+      60% {
+        transform: translateY(5px) scale(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  }
+
+  &__loading,
+  &__error,
+  &__empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: $text-secondary;
+    font-size: 16px;
+  }
+
+  &__error {
+    color: $danger-color;
+  }
+
+  &__retry-btn {
+    @include button-base;
+    background: $primary-color;
+    color: white;
+    margin: 20px auto;
+    display: block;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+  }
+}
+
+.assignment-card {
+  @include card;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: $bg-primary;
+
+  &:hover {
+    transform: translateY(-6px) scale(1.02);
+  }
+
+  &:active {
+    transform: translateY(-2px) scale(1);
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+
+  &__badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    font-size: 18px;
+    color: $text-primary;
+    flex: 1;
+    margin: 0;
+
+    @include tablet {
+      font-size: 20px;
+    }
+  }
+
+  &__difficulty {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: $shadow;
+    transition: all 0.3s ease;
+
+    &--easy {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+    }
+
+    &--medium {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+    }
+
+    &--hard {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+    }
+  }
+
+  &__description {
+    color: $text-secondary;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex: 1;
+
+    @include tablet {
+      font-size: 15px;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid $border-color;
+  }
+
+  &__date {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  &__button {
+    @include button-base;
+    background: linear-gradient(135deg, $primary-color 0%, $primary-hover 100%);
+    color: white;
+    padding: 10px 20px;
+    font-size: 13px;
+    min-height: 40px;
+    position: relative;
+    z-index: 1;
+
+    @include tablet {
+      padding: 12px 24px;
+      font-size: 14px;
+    }
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, $primary-hover 0%, darken($primary-hover, 5%) 100%);
+    }
+  }
+
+  &__completed-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    white-space: nowrap;
+    box-shadow: $shadow;
+    animation: pulse-badge 2s ease-in-out infinite;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    @keyframes pulse-badge {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &--completed {
+    border-left: 4px solid $secondary-color;
+    background: linear-gradient(to right, rgba(16, 185, 129, 0.08), $bg-primary);
+    position: relative;
+
+    &::after {
+      content: '✓';
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      box-shadow: $shadow-lg;
+      opacity: 0.1;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+  }
+}
+

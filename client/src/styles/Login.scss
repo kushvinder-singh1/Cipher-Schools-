@@ -1,0 +1,105 @@
+@import './index.scss';
+
+.auth-container {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-card {
+  @include card;
+  max-width: 450px;
+  width: 100%;
+  background: $bg-primary;
+  box-shadow: $shadow-lg;
+
+  &__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: $text-secondary;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  &__error {
+    padding: 12px 16px;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #991b1b;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: $text-secondary;
+
+    a {
+      color: $primary-color;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.auth-form {
+  &__group {
+    margin-bottom: 20px;
+  }
+
+  &__label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 8px;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid $border-color;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: $bg-primary;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+  }
+
+  &__button {
+    @include button-base;
+    width: 100%;
+    background: linear-gradient(135deg, $primary-color 0%, $primary-hover 100%);
+    color: white;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 8px;
+
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, $primary-hover 0%, darken($primary-hover, 5%) 100%);
+    }
+  }
+}
+
